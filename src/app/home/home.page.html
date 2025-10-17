@@ -1,20 +1,224 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title color="tertiary"> Haptics </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding" color="light">
+  <!-- Dynamic Impact-->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Impact: Dynamic</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button
+        color="light"
+        (click)="fireImpact(ImpactStyleNaGustoKo.Light)"
+        shape="round"
+      >
+        <ion-text color="primary">Light</ion-text>
+      </ion-button>
+      <ion-button
+        shape="round"
+        color="light"
+        (click)="fireImpact(ImpactStyleNaGustoKo.Medium)"
+      >
+        <ion-text color="secondary">Medium</ion-text>
+      </ion-button>
+      <ion-button
+        shape="round"
+        color="light"
+        (click)="fireImpact(ImpactStyleNaGustoKo.Heavy)"
+      >
+        <ion-text color="tertiary">Heavy</ion-text>
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <!-- Static Impact -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Impact: Static</ion-card-title>
+      <ion-card-subtitle
+        >Similar feel to the heavy impact button above — coded
+        differently.</ion-card-subtitle
+      >
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="block" color="tertiary" (click)="fireImpactHeavy()"
+        >Heavy</ion-button
+      >
+    </ion-card-content>
+  </ion-card>
+
+  <br /><br />
+
+  <!-- Static Vibrate -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Vibrate: Static</ion-card-title>
+      <ion-card-subtitle
+        >Tap to vibrate with preset durations.</ion-card-subtitle
+      >
+    </ion-card-header>
+    <ion-card-content>
+      <ion-chip [outline]="true" (click)="fireStaticVibrateDefault()"
+        >Default</ion-chip
+      >
+      <ion-chip [outline]="true" (click)="fireStaticVibrate1500()"
+        >1500 ms</ion-chip
+      >
+      <ion-chip
+        [outline]="true"
+        color="danger"
+        (click)="fireStaticVibrate10000()"
+        >10000 ms</ion-chip
+      >
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Semi Dynamic Vibrate -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Vibrate: Semi-dynamic</ion-card-title>
+      <ion-card-subtitle
+        >Again, similar feel above — coded differently.</ion-card-subtitle
+      >
+    </ion-card-header>
+    <ion-card-content>
+      <ion-chip [outline]="true" (click)="fireVibrate(300)">Default</ion-chip>
+      <ion-chip [outline]="true" (click)="fireVibrate(1500)">1500 ms</ion-chip>
+      <ion-chip [outline]="true" color="danger" (click)="fireVibrate(10000)"
+        >10000 ms</ion-chip
+      >
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Dynamic Vibrate -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Vibrate: Dynamic</ion-card-title>
+      <ion-card-subtitle
+        >Gives a warning above 1000, or error vibration if value is 0 or
+        empty.</ion-card-subtitle
+      >
+    </ion-card-header>
+    <ion-card-content class="ion-padding">
+      <ion-grid>
+        <ion-row class="ion-align-items-center">
+          <ion-col>
+            <ion-input
+              type="number"
+              fill="outline"
+              label="Duration"
+              labelPlacement="floating"
+              placeholder="e.g. 300-1000"
+              max="1000"
+              [(ngModel)]="myCustomDuration"
+              (ionInput)="checkMunaYungInput(myCustomDuration)"
+            ></ion-input>
+          </ion-col>
+          <ion-col>
+            <ion-button
+              expand="block"
+              color="light"
+              size="large"
+              (click)="dynamicVibrate(myCustomDuration)"
+              ><ion-text color="tertiary">Vibrate!</ion-text></ion-button
+            >
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+  <ion-alert
+    [header]="myHeader"
+    [message]="myMessage"
+    [isOpen]="nakaBukasBa"
+    [buttons]="['Ok']"
+    (didDismiss)="didDismiss()"
+  ></ion-alert>
+
+  <br /><br />
+
+  <!-- Static Notification Haptic -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Notification: Static</ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="ion-padding">
+      <ion-grid>
+        <ion-row>
+          <ion-col>
+            <ion-button
+              expand="block"
+              color="warning"
+              fill="solid"
+              (click)="warningNotification()"
+              >Warning</ion-button
+            >
+          </ion-col>
+          <ion-col>
+            <ion-button
+              expand="block"
+              color="danger"
+              fill="solid"
+              (click)="errorNotification()"
+              >Error</ion-button
+            >
+          </ion-col>
+          <ion-col>
+            <ion-button
+              expand="block"
+              color="success"
+              fill="solid"
+              (click)="successNotification()"
+              >Success</ion-button
+            >
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Dynamic Notification -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Notification Dynamic</ion-card-title>
+      <ion-card-subtitle>Coded differently.</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content class="ion-padding">
+      <ion-grid>
+        <ion-row>
+          <ion-col>
+            <ion-button
+              expand="block"
+              color="warning"
+              fill="outline"
+              (click)="dynamicNotification(TypeNgNotif.Warning)"
+              >Warning</ion-button
+            >
+          </ion-col>
+          <ion-col>
+            <ion-button
+              expand="block"
+              color="danger"
+              fill="outline"
+              (click)="dynamicNotification(TypeNgNotif.Error)"
+              >Error</ion-button
+            >
+          </ion-col>
+          <ion-col>
+            <ion-button
+              expand="block"
+              color="success"
+              fill="outline"
+              (click)="dynamicNotification(TypeNgNotif.Success)"
+              >Success</ion-button
+            >
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
